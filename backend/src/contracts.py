@@ -19,3 +19,9 @@ class ReviewInput(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     decision: Literal["approved", "returned"]
     note: str = Field(min_length=3, max_length=500)
+
+
+class HandoffIssueInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    run_ids: list[str] = Field(default_factory=list, max_length=10)
+    idempotency_key: str | None = Field(default=None, min_length=8, max_length=120)

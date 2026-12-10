@@ -44,7 +44,9 @@ def prepare(cases, labels):
             packets.append({
                 "packet": packet_id, "visit_order": [r["case_id"] for r, _ in plan["stops"]],
                 "depart_minute": plan["departed"], "return_minute": plan["returned"],
-                "walk_meters": plan["meters"], "saved_meters": plan["saved_meters"],
+                "walk_meters": plan["meters"], "travel_minutes": plan["travel_minutes"],
+                "inspection_minutes": plan["inspection_minutes"],
+                "saved_meters": plan["saved_meters"],
             })
             for i, (row, arrival) in enumerate(plan["stops"], 1):
                 items.append({
